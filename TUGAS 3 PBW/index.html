@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta name="pragma" content="no-cache">
+    <meta name="expires" content="0">
+
+    <meta name="language" content="id">
+    <meta name="title" content="SITTA - Dashboard">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <header class="navbar sticky-top bg-dark flex-md-nowrap p-0 shadow" data-bs-theme="dark">
+            <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6 text-white">SITTA UT</a>
+            <ul class="navbar-nav flex-row d-md-none">
+                <li class="nav-item text-nowrap">
+                    <button class="nav-link px-3 text-white" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false"
+                        aria-label="Toggle navigation"><i class="fas fa-bars bi" aria-hidden="true"></i></button>
+                </li>
+            </ul>
+        </header>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary">
+                    <div class="offcanvas-md offcanvas-end bg-body-tertiary" tabindex="-1" id="sidebarMenu"
+                        aria-labelledby="sidebarMenuLabel">
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title" id="sidebarMenuLabel">Universitas Terbuka</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                data-bs-target="#sidebarMenu" aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body d-md-flex flex-column p-3 pt-lg-3 overflow-y-auto">
+                            <div class="list-group mb-2 shadow-sm">
+                                <a class="list-group-item list-group-item-action d-flex align-items-center gap-2"
+                                    :class="{ 'active': tab === 'dashboard' }" @click="changeTab('dashboard')">
+                                    <i class="fas fa-tachometer-alt fa-fw"></i>
+                                    <span>Dashboard</span>
+                                </a>
+                                <a class="list-group-item list-group-item-action d-flex align-items-center gap-2"
+                                    :class="{ 'active': tab === 'stok' }" @click="changeTab('stok')">
+                                    <i class="fas fa-book fa-fw"></i>
+                                    <span>Informasi Bahan Ajar</span>
+                                </a>
+                                <a class="list-group-item list-group-item-action d-flex align-items-center gap-2"
+                                    :class="{ 'active': tab === 'tracking' }" @click="changeTab('tracking')">
+                                    <i class="fas fa-file-alt fa-fw"></i>
+                                    <span>Tracking DO</span>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <section class="col-md-9 ms-sm-auto col-lg-10 px-md-4" v-show="tab==='dashboard'">
+                    <dashboard></dashboard>
+                </section>
+                <section class="col-md-9 ms-sm-auto col-lg-10 px-md-4" v-show="tab==='tracking'">
+                    <do-tracking></do-tracking>
+                </section>
+                <section class="col-md-9 ms-sm-auto col-lg-10 px-md-4" v-show="tab==='stok'">
+                    <ba-stock-table></ba-stock-table>
+                </section>
+            </div>
+        </div>
+    </div>
+    <template id="tpl-dashboard"></template>
+    <template id="tpl-tracking"></template>
+    <template id="tpl-order"></template>
+    <template id="tpl-stok"></template>
+    <template id="tpl-badge"></template>
+    <template id="tpl-modal"></template>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script type="text/javascript" src="/js/services/api.js"></script>
+    <script type="text/javascript" src="/js/components/dashboard.js"></script>
+    <script type="text/javascript" src="/js/components/do-tracking.js"></script>
+    <script type="text/javascript" src="/js/components/stock-table.js"></script>
+    <script type="text/javascript" src="/js/app.js"></script>
+</body>
+
+</html>
